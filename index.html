@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Cat (QAT) | 2026's AI-Powered Memecoin Revolution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --quantum-blue: #00F3FF;
+            --neon-purple: #9D00FF;
+            --matrix-green: #00FF9D;
+            --cyber-black: #0A0A0F;
+            --hologram-pink: #FF00E6;
+            --future-gray: #1A1A2E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--cyber-black);
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(157, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Ubuntu Mono', monospace;
+            font-weight: 700;
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(90deg, var(--quantum-blue), var(--neon-purple), var(--hologram-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            animation: gradientShift 8s infinite alternate;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--matrix-green);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h2:after {
+            content: '█';
+            position: absolute;
+            right: -30px;
+            animation: blink 1s infinite;
+            color: var(--quantum-blue);
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--quantum-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .typewriter-container {
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            min-height: 120px;
+        }
+        
+        .typewriter-line {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--quantum-blue);
+            line-height: 1.8;
+            text-align: center;
+            overflow: hidden;
+            white-space: normal;
+            word-wrap: break-word;
+            margin-bottom: 1rem;
+        }
+        
+        .typewriter-line .highlight {
+            color: var(--matrix-green);
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: clamp(60px, 8vw, 100px) 0;
+            position: relative;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: clamp(15px, 2vw, 18px) clamp(25px, 3vw, 35px);
+            border-radius: 5px;
+            font-family: 'Ubuntu Mono', monospace;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--quantum-blue), var(--neon-purple));
+            color: white;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.8);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--matrix-green);
+            border: 2px solid var(--matrix-green);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(0, 255, 157, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 157, 0.3);
+        }
+        
+        /* Header */
+        header {
+            padding: clamp(15px, 2vw, 25px) 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* Your Custom Logo */
+        .logo-icon {
+            width: clamp(45px, 6vw, 55px);
+            height: clamp(45px, 6vw, 55px);
+            animation: quantumFloat 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5));
+        }
+        
+        /* Optional glowing effect for your logo */
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-purple), var(--hologram-pink));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            animation: logoGlow 3s infinite alternate;
+        }
+        
+        .logo-text {
+            font-family: 'Ubuntu Mono', monospace;
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--quantum-blue), var(--matrix-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-sub {
+            font-size: clamp(0.6rem, 1vw, 0.8rem);
+            color: var(--neon-purple);
+            letter-spacing: 2px;
+            margin-top: -5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: clamp(20px, 3vw, 40px);
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(1rem, 1.2vw, 1.1rem);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--quantum-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--quantum-blue);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding-top: clamp(140px, 15vw, 180px);
+            text-align: center;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            width: 100%;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .quantum-mascot {
+            position: relative;
+            width: clamp(300px, 40vw, 400px);
+            height: clamp(300px, 40vw, 400px);
+            margin: 40px auto;
+        }
+        
+        .mascot-core {
+            width: clamp(150px, 20vw, 200px);
+            height: clamp(150px, 20vw, 200px);
+            background: radial-gradient(circle, var(--quantum-blue), transparent 70%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s infinite alternate;
+            box-shadow: 0 0 100px rgba(0, 243, 255, 0.5);
+        }
+        
+        .qat-coin {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Ubuntu Mono', monospace;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: white;
+            text-shadow: 0 0 5px currentColor;
+            animation: orbit 8s linear infinite;
+            z-index: 2;
+        }
+        
+        .qat-coin:before {
+            content: 'QAT';
+            position: absolute;
+            font-size: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .qat-coin:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid currentColor;
+            animation: coinSpin 5s linear infinite;
+        }
+        
+        .qat-coin:nth-child(2) {
+            background: linear-gradient(45deg, var(--quantum-blue), rgba(0, 243, 255, 0.3));
+            color: var(--quantum-blue);
+            animation-delay: -2s;
+            animation-duration: 10s;
+        }
+        
+        .qat-coin:nth-child(3) {
+            background: linear-gradient(45deg, var(--neon-purple), rgba(157, 0, 255, 0.3));
+            color: var(--neon-purple);
+            animation-delay: -4s;
+            animation-duration: 12s;
+        }
+        
+        .qat-coin:nth-child(4) {
+            background: linear-gradient(45deg, var(--matrix-green), rgba(0, 255, 157, 0.3));
+            color: var(--matrix-green);
+            animation-delay: -6s;
+            animation-duration: 9s;
+        }
+        
+        .qat-coin:nth-child(5) {
+            background: linear-gradient(45deg, var(--hologram-pink), rgba(255, 0, 230, 0.3));
+            color: var(--hologram-pink);
+            animation-delay: -1s;
+            animation-duration: 11s;
+        }
+        
+        .qat-coin:nth-child(6) {
+            background: linear-gradient(45deg, #FF6B35, rgba(255, 107, 53, 0.3));
+            color: #FF6B35;
+            animation-delay: -3s;
+            animation-duration: 13s;
+        }
+        
+        .qat-coin:nth-child(7) {
+            background: linear-gradient(45deg, #06D6A0, rgba(6, 214, 160, 0.3));
+            color: #06D6A0;
+            animation-delay: -5s;
+            animation-duration: 7s;
+        }
+        
+        .ai-features {
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 3vw, 40px);
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .feature-card {
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 15px;
+            width: clamp(220px, 30vw, 250px);
+            text-align: center;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--quantum-blue);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: clamp(2.5rem, 4vw, 3rem);
+            margin-bottom: 20px;
+            color: var(--matrix-green);
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 4vw, 60px);
+            align-items: center;
+        }
+        
+        .about-text {
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(25px, 3vw, 40px);
+            border-radius: 15px;
+            border-left: 5px solid var(--matrix-green);
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--neon-purple), var(--hologram-pink));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Ubuntu Mono', monospace;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+        }
+        
+        .ai-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .ai-terminal {
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            padding: clamp(20px, 3vw, 25px);
+            font-family: 'Ubuntu Mono', monospace;
+            border: 1px solid var(--matrix-green);
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+        
+        .terminal-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .terminal-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+        
+        .terminal-dot:nth-child(1) { background-color: #FF5F56; }
+        .terminal-dot:nth-child(2) { background-color: #FFBD2E; }
+        .terminal-dot:nth-child(3) { background-color: #27CA3F; }
+        
+        .terminal-line {
+            color: var(--matrix-green);
+            margin-bottom: 10px;
+        }
+        
+        /* Whitepaper Section */
+        .whitepaper-accordion {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .accordion-item {
+            background-color: rgba(26, 26, 46, 0.7);
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .accordion-header {
+            padding: clamp(20px, 2vw, 25px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background-color: rgba(0, 243, 255, 0.05);
+        }
+        
+        .accordion-header h3 {
+            margin: 0;
+            color: var(--quantum-blue);
+            font-size: clamp(1.3rem, 2vw, 1.5rem);
+        }
+        
+        .accordion-icon {
+            font-size: 1.5rem;
+            color: var(--matrix-green);
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-content {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        .accordion-item.active .accordion-content {
+            padding: 0 25px 30px 25px;
+            max-height: 1000px;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+        
+        /* Tokenomics Section */
+        .tokenomics-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(30px, 4vw, 60px);
+            align-items: center;
+        }
+        
+        .token-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(15px, 2vw, 25px);
+        }
+        
+        .token-card {
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(20px, 2vw, 25px);
+            border-radius: 10px;
+            border: 1px solid rgba(157, 0, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .token-card:hover {
+            border-color: var(--neon-purple);
+            transform: translateY(-5px);
+        }
+        
+        .token-card h4 {
+            color: var(--matrix-green);
+            font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            margin-bottom: 10px;
+        }
+        
+        .holographic-chart {
+            position: relative;
+            height: clamp(300px, 40vw, 400px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chart-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid;
+            animation: spin 20s linear infinite;
+        }
+        
+        .chart-ring:nth-child(1) {
+            width: clamp(200px, 30vw, 300px);
+            height: clamp(200px, 30vw, 300px);
+            border-color: var(--quantum-blue);
+            animation-duration: 25s;
+        }
+        
+        .chart-ring:nth-child(2) {
+            width: clamp(150px, 25vw, 250px);
+            height: clamp(150px, 25vw, 250px);
+            border-color: var(--neon-purple);
+            animation-duration: 20s;
+            animation-direction: reverse;
+        }
+        
+        .chart-ring:nth-child(3) {
+            width: clamp(100px, 20vw, 200px);
+            height: clamp(100px, 20vw, 200px);
+            border-color: var(--matrix-green);
+            animation-duration: 15s;
+        }
+        
+        .chart-center {
+            position: absolute;
+            width: clamp(100px, 15vw, 150px);
+            height: clamp(100px, 15vw, 150px);
+            background-color: rgba(26, 26, 46, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px solid var(--hologram-pink);
+            box-shadow: 0 0 30px rgba(255, 0, 230, 0.3);
+        }
+        
+        /* Roadmap Section */
+        .roadmap-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .roadmap-timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--quantum-blue), var(--neon-purple));
+            transform: translateX(-50%);
+        }
+        
+        .roadmap-item {
+            display: flex;
+            margin-bottom: clamp(40px, 5vw, 70px);
+            position: relative;
+        }
+        
+        .roadmap-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+        
+        .roadmap-content {
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 15px;
+            width: calc(50% - 50px);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            position: relative;
+        }
+        
+        .roadmap-item:nth-child(odd) .roadmap-content {
+            margin-left: 50px;
+        }
+        
+        .roadmap-item:nth-child(even) .roadmap-content {
+            margin-right: 50px;
+        }
+        
+        .roadmap-content:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--matrix-green);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--matrix-green);
+        }
+        
+        .roadmap-item:nth-child(odd) .roadmap-content:before {
+            left: -60px;
+        }
+        
+        .roadmap-item:nth-child(even) .roadmap-content:before {
+            right: -60px;
+        }
+        
+        .phase-tag {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--quantum-blue), var(--neon-purple));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: 'Ubuntu Mono', monospace;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Community Section */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(25px, 3vw, 35px);
+        }
+        
+        .community-card {
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(25px, 3vw, 35px);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .community-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--hologram-pink);
+            box-shadow: 0 10px 30px rgba(255, 0, 230, 0.2);
+        }
+        
+        .community-icon {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            margin-bottom: 25px;
+            color: var(--quantum-blue);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: clamp(15px, 2vw, 25px);
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: clamp(15px, 2vw, 18px) clamp(20px, 2.5vw, 30px);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+        
+        .social-link:hover {
+            background-color: rgba(0, 243, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--quantum-blue);
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background-color: rgba(26, 26, 46, 0.7);
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .faq-question {
+            padding: clamp(20px, 2vw, 25px);
+            font-weight: 700;
+            font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--matrix-green);
+            background-color: rgba(0, 255, 157, 0.05);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px 25px;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            font-size: 1.8rem;
+            color: var(--quantum-blue);
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: clamp(50px, 6vw, 80px) 0 clamp(30px, 4vw, 40px);
+            margin-top: 80px;
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: clamp(30px, 4vw, 50px);
+            margin-bottom: 50px;
+        }
+        
+        .disclaimer {
+            background-color: rgba(255, 0, 102, 0.1);
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 15px;
+            border-left: 5px solid #FF0066;
+            margin-top: 50px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: clamp(25px, 3vw, 40px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        .qrcode {
+            margin-top: 20px;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, var(--quantum-blue), var(--neon-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        /* Animations */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes quantumFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            75% { transform: translateY(5px) rotate(-5deg); }
+        }
+        
+        @keyframes logoGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+        }
+        
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+        
+        @keyframes coinSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-10px) translateX(-10px); }
+            75% { transform: translateY(10px) translateX(5px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .about-grid, .tokenomics-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .roadmap-timeline:before {
+                left: 30px;
+            }
+            
+            .roadmap-item, .roadmap-item:nth-child(odd) {
+                flex-direction: row;
+            }
+            
+            .roadmap-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+            }
+            
+            .roadmap-content:before {
+                left: -60px !important;
+            }
+            
+            .token-details {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .token-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 15, 0.95);
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .token-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .typewriter-container {
+                min-height: 180px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mascot-core {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .qat-coin {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .chart-center {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .logo-icon::after {
+                display: none; /* Remove glow on very small screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background QAT Coins -->
+    <div id="backgroundCoins"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <!-- REPLACE THIS IMAGE SRC WITH YOUR LOGO -->
+                    <img src="Dac.png" alt="Quantum Cat Logo" class="logo-img">
+                </div>
+                <div>
+                    <div class="logo-text">Quantum Cat</div>
+                    <div class="logo-sub">QAT • 2026</div>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#whitepaper">Whitepaper</a>
+                <a href="#tokenomics">Tokenomics</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#community">Community</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>QUANTUM CAT</h1>
+            
+            <div class="typewriter-container">
+                <div class="typewriter-line" id="line1">The world's first <span class="highlight">AI-generated</span>,</div>
+                <div class="typewriter-line" id="line2"><span class="highlight">quantum-resistant</span> memecoin</div>
+                <div class="typewriter-line" id="line3">with neural network governance.</div>
+                <div class="typewriter-line" id="line4"><span class="highlight">Welcome to 2026.</span></div>
+            </div>
+            
+            <div class="quantum-mascot">
+                <div class="mascot-core"></div>
+                <div class="qat-coin"></div>
+                <div class="qat-coin"></div>
+                <div class="qat-coin"></div>
+                <div class="qat-coin"></div>
+                <div class="qat-coin"></div>
+                <div class="qat-coin"></div>
+            </div>
+            
+            <div class="hero-btns">
+                <a href="#whitepaper" class="btn btn-primary">Read Quantum Whitepaper</a>
+                <a href="#community" class="btn btn-secondary">Join Neural Network</a>
+                <a href="#" class="btn btn-primary">Buy $QAT</a>
+            </div>
+            
+            <div class="ai-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h4>AI Governance</h4>
+                    <p>Neural network decides protocol upgrades</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚛️</div>
+                    <h4>Quantum Safe</h4>
+                    <p>Post-quantum cryptography implemented</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌀</div>
+                    <h4>Multiverse Ready</h4>
+                    <p>Compatible with all major metaverses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>ABOUT QUANTUM CAT</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="year-badge">2026 EDITION</div>
+                    <h3>When Schrödinger's Cat Met Blockchain</h3>
+                    <p>In late 2025, an experimental AI trained on every meme, cryptocurrency whitepaper, and quantum physics textbook created something unexpected: <span class="highlight">Quantum Cat (QAT)</span>.</p>
+                    <p>This isn't just another memecoin. It's a living experiment in decentralized AI governance, quantum-resistant cryptography, and multiversal tokenomics.</p>
+                    <p>Quantum Cat exists in a state of superposition—simultaneously a meme, a currency, and a governance protocol. Its wave function only collapses when observed by the community.</p>
+                    <p>Our mission: Create the first memecoin that survives the quantum computing revolution while remaining absurdly entertaining.</p>
+                </div>
+                
+                <div class="ai-visual">
+                    <div class="ai-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dot"></div>
+                            <div class="terminal-dot"></div>
+                            <div class="terminal-dot"></div>
+                        </div>
+                        <div class="terminal-line">$ cat quantum_manifesto.txt</div>
+                        <div class="terminal-line">> MEME + AI + QUANTUM = QAT</div>
+                        <div class="terminal-line">> Superposition confirmed: 100% meme, 100% utility</div>
+                        <div class="terminal-line">> Neural network governance online...</div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🔮</div>
+                        <h4>2026's Hottest Trend</h4>
+                        <p>AI-generated cryptocurrencies with quantum-resistant features are dominating the market</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whitepaper Section -->
+    <section id="whitepaper">
+        <div class="container">
+            <h2>QUANTUM WHITEPAPER</h2>
+            
+            <div class="whitepaper-accordion">
+                <div class="accordion-item active">
+                    <div class="accordion-header">
+                        <h3>Quantum Purpose</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>QAT exists at the intersection of three 2026 technological revolutions:</p>
+                        <ul>
+                            <li><strong>AI-Generated Finance:</strong> Protocol parameters are optimized by neural networks</li>
+                            <li><strong>Quantum Resistance:</strong> Built to survive the quantum computing era</li>
+                            <li><strong>Memetic Evolution:</strong> Community-generated memes train the AI governance model</li>
+                        </ul>
+                        <p>Purpose: Create a memecoin that's both technologically future-proof and culturally relevant.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>The Quantum Problem</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>By 2026, most cryptocurrencies face existential threats:</p>
+                        <ul>
+                            <li>Quantum computers can break current encryption (including Bitcoin's)</li>
+                            <li>AI trading bots dominate markets, squeezing out human participants</li>
+                            <li>Memecoins lack sustainable utility beyond speculation</li>
+                            <li>Governance is slow and vulnerable to whale manipulation</li>
+                        </ul>
+                        <p>QAT solves these with quantum-safe cryptography and AI-human hybrid governance.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Neural Network Solution</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>QAT implements a three-layer solution:</p>
+                        <ul>
+                            <li><strong>Layer 1:</strong> Quantum-resistant blockchain (post-quantum signatures)</li>
+                            <li><strong>Layer 2:</strong> AI governance oracle that analyzes sentiment and proposals</li>
+                            <li><strong>Layer 3:</strong> Meme-powered utility (meme staking, AI training rewards)</li>
+                        </ul>
+                        <p>The neural network doesn't control QAT—it advises holders who make final decisions through quantum-secure voting.</p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>Technical Specifications</h3>
+                        <span class="accordion-icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <ul>
+                            <li><strong>Consensus:</strong> Proof-of-Superposition (PoS²) hybrid</li>
+                            <li><strong>Encryption:</strong> NIST-approved post-quantum algorithms</li>
+                            <li><strong>Governance:</strong> Neural network oracle + human voting</li>
+                            <li><strong>Interoperability:</strong> Cross-chain quantum bridges</li>
+                            <li><strong>Smart Contracts:</strong> AI-audited with formal verification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics">
+        <div class="container">
+            <h2>QUANTUM TOKENOMICS</h2>
+            <div class="tokenomics-container">
+                <div>
+                    <h3>Supply & Superposition</h3>
+                    <div class="token-details">
+                        <div class="token-card">
+                            <h4>Total Supply</h4>
+                            <p>1,000,000,000 QAT</p>
+                            <small>Fixed forever</small>
+                        </div>
+                        <div class="token-card">
+                            <h4>AI Training Pool</h4>
+                            <p>300,000,000 (30%)</p>
+                            <small>Rewards for meme creators</small>
+                        </div>
+                        <div class="token-card">
+                            <h4>Quantum Liquidity</h4>
+                            <p>400,000,000 (40%)</p>
+                            <small>Locked in multi-sig</small>
+                        </div>
+                        <div class="token-card">
+                            <h4>Neural Network</h4>
+                            <p>200,000,000 (20%)</p>
+                            <small>Governance incentives</small>
+                        </div>
+                        <div class="token-card">
+                            <h4>Team</h4>
+                            <p>50,000,000 (5%)</p>
+                            <small>Vested over 4 years</small>
+                        </div>
+                        <div class="token-card">
+                            <h4>Airdrop</h4>
+                            <p>50,000,000 (5%)</p>
+                            <small>Early supporters</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="holographic-chart">
+                        <div class="chart-ring"></div>
+                        <div class="chart-ring"></div>
+                        <div class="chart-ring"></div>
+                        <div class="chart-center">
+                            <div>QAT</div>
+                            <div style="font-size: 0.8rem;">2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 60px;">
+                <h3>Quantum Utility</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 30px;">
+                    <div class="token-card">
+                        <h4>AI Training</h4>
+                        <p>Stake QAT to train governance neural network</p>
+                    </div>
+                    <div class="token-card">
+                        <h4>Meme Mining</h4>
+                        <p>Create viral memes, earn QAT rewards</p>
+                    </div>
+                    <div class="token-card">
+                        <h4>Quantum Voting</h4>
+                        <p>Governance with post-quantum signatures</p>
+                    </div>
+                    <div class="token-card">
+                        <h4>Multiverse Access</h4>
+                        <p>Premium features across metaverses</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap">
+        <div class="container">
+            <h2>QUANTUM ROADMAP</h2>
+            <div class="roadmap-timeline">
+                <div class="roadmap-item">
+                    <div class="roadmap-content">
+                        <div class="phase-tag">Q1 2026</div>
+                        <h3>Quantum Genesis</h3>
+                        <ul>
+                            <li>AI generates QAT concept and initial codebase</li>
+                            <li>Quantum-resistant testnet deployment</li>
+                            <li>Neural network governance prototype</li>
+                            <li>Initial meme training dataset collection</li>
+                            <li>First CEX listings on futuristic exchanges</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-content">
+                        <div class="phase-tag">Q2 2026</div>
+                        <h3>Superposition Launch</h3>
+                        <ul>
+                            <li>Mainnet launch with post-quantum cryptography</li>
+                            <li>AI governance oracle goes live</li>
+                            <li>First meme-to-earn contest with AI judging</li>
+                            <li>Cross-chain quantum bridges to Ethereum, Solana, Cosmos</li>
+                            <li>Partnership with quantum computing research labs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-content">
+                        <div class="phase-tag">Q3 2026</div>
+                        <h3>Neural Expansion</h3>
+                        <ul>
+                            <li>AI governance handles first protocol upgrade</li>
+                            <li>QAT integration with major metaverses</li>
+                            <li>Quantum Cat NFT collection (generated by AI)</li>
+                            <li>Mobile wallet with biometric quantum signatures</li>
+                            <li>First decentralized AI hedge fund experiment</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item">
+                    <div class="roadmap-content">
+                        <div class="phase-tag">2027 & Beyond</div>
+                        <h3>Multiversal Scale</h3>
+                        <ul>
+                            <li>Full AI-human hybrid governance</li>
+                            <li>Quantum Cat becomes its own L1 blockchain</li>
+                            <li>Integration with AR/VR neural interfaces</li>
+                            <li>First memecoin to survive quantum attack simulation</li>
+                            <li>Protocol becomes foundation for AI-generated DAOs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community">
+        <div class="container">
+            <h2>NEURAL NETWORK</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 60px; font-size: 1.2rem;">Join the quantum collective. Our community isn't just holders—we're training data for the AI, meme creators, and quantum pioneers.</p>
+            
+            <div class="community-grid">
+                <div class="community-card">
+                    <div class="community-icon">🤖</div>
+                    <h3>AI Training</h3>
+                    <p>Participate in neural network training sessions. Your interactions improve QAT's governance AI.</p>
+                </div>
+                
+                <div class="community-card">
+                    <div class="community-icon">🌀</div>
+                    <h3>Quantum Experiments</h3>
+                    <p>Test quantum-resistant features in our sandbox environment. Help secure the future of crypto.</p>
+                </div>
+                
+                <div class="community-card">
+                    <div class="community-icon">🎨</div>
+                    <h3>Meme Forges</h3>
+                    <p>Weekly AI-assisted meme creation contests with QAT prizes. The AI helps generate, you provide the humor.</p>
+                </div>
+                
+                <div class="community-card">
+                    <div class="community-icon">🔮</div>
+                    <h3>Future Predictions</h3>
+                    <p>Collectively predict crypto trends. The most accurate predictors earn governance weight increases.</p>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="https://t.me/+EjJIgpieulA0MjBh" class="social-link">
+                    <i class="fab fa-telegram" >    QUAT    </i> 
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <h2>QUANTUM QUESTIONS</h2>
+            <div class="faq-container">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        Is this actually AI-generated?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! The initial concept, tokenomics, and even parts of the codebase were generated by a specialized AI trained on crypto protocols, memes, and quantum physics. The human team refined and implemented the AI's blueprint.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What makes it "quantum-resistant"?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>QAT uses NIST-approved post-quantum cryptographic algorithms that even quantum computers can't break. While Bitcoin and Ethereum will need hard forks to survive quantum computing, QAT is already prepared for the 2030s.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does AI governance actually work?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The neural network analyzes proposals, community sentiment, and market data, then provides recommendations. Humans still vote, but with AI insights. Think of it as a super-smart advisor that's trained on every successful/failed governance proposal in crypto history.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Is there real utility or just hype?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Both! The utility: quantum-resistant transactions, AI-governed upgrades, meme-to-earn mechanics, and metaverse integration. The hype: it's a cat meme powered by quantum physics and AI. In 2026, that combination is irresistible.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What happens when quantum computers arrive?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While other cryptocurrencies panic and hard fork, QAT will just say "we told you so" and continue operating normally. We're building the memecoin that survives the next technological revolution.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How can I contribute beyond buying tokens?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Create memes (the AI helps!), participate in governance, test quantum features, propose improvements to the neural network, or join our quantum computing research initiatives. This is a participatory experiment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <!-- Same logo image in footer -->
+                            <img src="Dac.png" alt="Quantum Cat Logo" class="logo-img">
+                        </div>
+                        <div>
+                            <div class="logo-text">Quantum Cat</div>
+                            <div class="logo-sub">THE 2026 MEMECOIN</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; max-width: 300px;">Where quantum physics meets meme magic. Welcome to the future of cryptocurrency.</p>
+                    <div class="qrcode">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Quantum Links</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                        <a href="#home" style="color: var(--quantum-blue); text-decoration: none;">Home</a>
+                        <a href="#whitepaper" style="color: var(--quantum-blue); text-decoration: none;">Whitepaper</a>
+                        <a href="#tokenomics" style="color: var(--quantum-blue); text-decoration: none;">Tokenomics</a>
+                        <a href="#roadmap" style="color: var(--quantum-blue); text-decoration: none;">Roadmap</a>
+                        <a href="#faq" style="color: var(--quantum-blue); text-decoration: none;">FAQ</a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Research Papers</h3>
+                    <div style="margin-top: 20px;">
+                        <p><a href="#" style="color: var(--matrix-green); text-decoration: none;">Quantum-Resistant Cryptography in Memecoins</a></p>
+                        <p><a href="#" style="color: var(--matrix-green); text-decoration: none;">AI-Human Hybrid Governance Models</a></p>
+                        <p><a href="#" style="color: var(--matrix-green); text-decoration: none;">The Memetic Evolution of QAT (2026)</a></p>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.nav-container') && window.innerWidth <= 768) {
+                navLinks.classList.remove('active');
+            }
+        });
+        
+        // Accordion functionality for whitepaper
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                const isActive = accordionItem.classList.contains('active');
+                
+                // Close all accordion items
+                document.querySelectorAll('.accordion-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // If the clicked item wasn't active, open it
+                if (!isActive) {
+                    accordionItem.classList.add('active');
+                }
+            });
+        });
+        
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        navLinks.classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Typewriter effect for hero text
+        function typeWriterEffect() {
+            const lines = [
+                { id: 'line1', text: "The world's first <span class='highlight'>AI-generated</span>," },
+                { id: 'line2', text: "<span class='highlight'>quantum-resistant</span> memecoin" },
+                { id: 'line3', text: "with neural network governance." },
+                { id: 'line4', text: "<span class='highlight'>Welcome to 2026.</span>" }
+            ];
+            
+            lines.forEach((line, lineIndex) => {
+                const element = document.getElementById(line.id);
+                const text = line.text;
+                element.innerHTML = '';
+                
+                setTimeout(() => {
+                    let i = 0;
+                    const typing = setInterval(() => {
+                        if (i < text.length) {
+                            element.innerHTML += text.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typing);
+                        }
+                    }, 30);
+                }, lineIndex * 800);
+            });
+        }
+        
+        // Initialize typewriter on load
+        window.addEventListener('load', typeWriterEffect);
+        
+        // Create floating QAT coins in background
+        function createBackgroundCoins() {
+            const backgroundCoins = document.getElementById('backgroundCoins');
+            const colors = [
+                'var(--quantum-blue)', 'var(--neon-purple)', 'var(--matrix-green)', 
+                'var(--hologram-pink)', '#FF6B35', '#06D6A0', '#EF476F', '#118AB2'
+            ];
+            
+            for (let i = 0; i < 15; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'qat-coin';
+                
+                const size = Math.random() * 30 + 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const duration = Math.random() * 10 + 15;
+                const delay = Math.random() * 5;
+                
+                coin.style.width = `${size}px`;
+                coin.style.height = `${size}px`;
+                coin.style.position = 'fixed';
+                coin.style.left = `${left}%`;
+                coin.style.top = `${top}%`;
+                coin.style.background = `linear-gradient(45deg, ${color}, rgba(0,0,0,0.2))`;
+                coin.style.color = color;
+                coin.style.zIndex = '-1';
+                coin.style.animation = `float ${duration}s linear infinite ${delay}s`;
+                
+                backgroundCoins.appendChild(coin);
+            }
+        }
+        
+        createBackgroundCoins();
+        
+        // Animate feature cards on scroll
+        const featureCards = document.querySelectorAll('.feature-card');
+        const aiFeatures = document.querySelector('.ai-features');
+        
+        const animateCards = () => {
+            if (isElementInViewport(aiFeatures)) {
+                featureCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 200);
+                });
+                window.removeEventListener('scroll', animateCards);
+            }
+        };
+        
+        function isElementInViewport(el) {
+            if (!el) return false;
+            const rect = el.getBoundingClientRect();
+            return rect.top <= window.innerHeight * 0.8;
+        }
+        
+        // Initialize card animations
+        featureCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+        
+        window.addEventListener('scroll', animateCards);
+        setTimeout(animateCards, 100);
+        
+        // Roadmap animations
+        function animateRoadmapItems() {
+            const roadmapItems = document.querySelectorAll('.roadmap-item');
+            roadmapItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, index * 300);
+            });
+        }
+        
+        document.querySelectorAll('.roadmap-item').forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(50px)';
+            item.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        });
+        
+        const roadmapObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateRoadmapItems();
+                    roadmapObserver.unobserve(entry.target);
+                }
+            });
+        });
+        
+        const roadmap = document.querySelector('.roadmap-timeline');
+        if (roadmap) roadmapObserver.observe(roadmap);
+        
+        // Easter egg: Theme toggle
+        const themeToggle = document.createElement('button');
+        themeToggle.innerHTML = '⚛️';
+        themeToggle.style.position = 'fixed';
+        themeToggle.style.bottom = '20px';
+        themeToggle.style.right = '20px';
+        themeToggle.style.zIndex = '9999';
+        themeToggle.style.background = 'rgba(0, 243, 255, 0.2)';
+        themeToggle.style.border = '2px solid var(--quantum-blue)';
+        themeToggle.style.borderRadius = '50%';
+        themeToggle.style.width = '50px';
+        themeToggle.style.height = '50px';
+        themeToggle.style.cursor = 'pointer';
+        themeToggle.style.fontSize = '1.5rem';
+        themeToggle.style.display = 'none';
+        
+        themeToggle.addEventListener('click', () => {
+            const root = document.documentElement;
+            const currentBlue = getComputedStyle(root).getPropertyValue('--quantum-blue').trim();
+            
+            if (currentBlue === '#00F3FF') {
+                root.style.setProperty('--quantum-blue', '#FF6B35');
+                root.style.setProperty('--neon-purple', '#06D6A0');
+                root.style.setProperty('--matrix-green', '#EF476F');
+                root.style.setProperty('--hologram-pink', '#118AB2');
+            } else {
+                root.style.setProperty('--quantum-blue', '#00F3FF');
+                root.style.setProperty('--neon-purple', '#9D00FF');
+                root.style.setProperty('--matrix-green', '#00FF9D');
+                root.style.setProperty('--hologram-pink', '#FF00E6');
+            }
+        });
+        
+        document.body.appendChild(themeToggle);
+        
+        setTimeout(() => {
+            themeToggle.style.display = 'block';
+            setTimeout(() => {
+                themeToggle.style.display = 'none';
+            }, 5000);
+        }, 10000);
+        
+        // Update year dynamically
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearElements = document.querySelectorAll('.copyright p');
+            yearElements.forEach(element => {
+                if (element.textContent.includes('2024')) {
+                    element.textContent = element.textContent.replace('2024', '2026');
+                }
+            });
+        });
+        
+        // Parallax effect for background coins
+        window.addEventListener('mousemove', (e) => {
+            const coins = document.querySelectorAll('#backgroundCoins .qat-coin');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            coins.forEach((coin, index) => {
+                const speed = 0.5 + (index % 3) * 0.2;
+                const x = (mouseX - 0.5) * 20 * speed;
+                const y = (mouseY - 0.5) * 20 * speed;
+                
+                coin.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
